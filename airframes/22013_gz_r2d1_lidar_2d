@@ -1,0 +1,16 @@
+#!/bin/sh
+#
+# @name R2D1 - Gazebo, horizontal lidar
+# @type Octorotor Coaxial
+# @class Copter
+#
+if [ "${PX4_SIM_MODEL}" = "gz_r2d1_lidar_2d" ] || [ -z "${PX4_SIM_MODEL}" ]; then
+    PX4_SIM_MODEL=s500_x8_lidar_2d
+fi
+
+. ${R}etc/init.d-posix/airframes/22011_gz_r2d1
+
+# No downward rangefinder: use ordinary altitude control and no range aiding.
+param set-default SYS_HAS_NUM_DIST 0
+param set-default EKF2_RNG_CTRL 0
+param set-default -s MPC_ALT_MODE 0

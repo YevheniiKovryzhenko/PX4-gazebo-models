@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# @name R2D1 - Gazebo, downward lidar
+# @type Octorotor Coaxial
+# @class Copter
+#
+if [ "${PX4_SIM_MODEL}" = "gz_r2d1_lidar_down" ] || [ -z "${PX4_SIM_MODEL}" ]; then
+    PX4_SIM_MODEL=s500_x8_lidar_down
+fi
+
+. ${R}etc/init.d-posix/airframes/22011_gz_r2d1
+
+# No horizontal scanner: disable collision prevention.
+param set-default CP_DIST -1
