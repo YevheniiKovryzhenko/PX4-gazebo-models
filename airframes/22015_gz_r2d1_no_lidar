@@ -12,6 +12,7 @@ fi
 
 # No horizontal scanner: disable collision prevention.
 param set-default CP_DIST -1
+param set-default CP_ARM_DIST -1
 
 # No downward rangefinder: use ordinary altitude control and no range aiding.
 param set-default SYS_HAS_NUM_DIST 0

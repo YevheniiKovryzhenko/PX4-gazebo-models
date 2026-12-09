@@ -12,3 +12,4 @@ fi
 
 # No horizontal scanner: disable collision prevention.
 param set-default CP_DIST -1
+param set-default CP_ARM_DIST -1
